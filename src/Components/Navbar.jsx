@@ -37,12 +37,13 @@ const Navbar = ({ isAuthenticated, user, onLogin, onLogout }) => {
       <div className="container">
         {/* Logo Section */}
         <div className="navbar-brand d-flex align-items-center">
-          <img 
+          {/* <img 
             src="./public/logofeelflow.jpg" 
             alt="" 
             className="me-2 rounded-3"
             style={{ width: '40px', height: '40px' }}
-          />
+          /> */}
+          <i className="fas fa-heart text-primary me-2"></i>
           <span className="fw-bold text-primary fs-4">FeelFlow</span>
         </div>
 
