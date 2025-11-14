@@ -295,7 +295,7 @@ const Auth = ({ onLogin, onClose }) => {
           </div>
 
           {/* Social Login */}
-          <div className="auth-social mt-4">
+          {/* <div className="auth-social mt-4">
             <div className="divider">
               <span>Or continue with</span>
             </div>
@@ -309,7 +309,7 @@ const Auth = ({ onLogin, onClose }) => {
                 Facebook
               </button>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>
