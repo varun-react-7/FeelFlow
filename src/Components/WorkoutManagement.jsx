@@ -177,7 +177,7 @@ const WorkoutManagement = ({ user }) => {
             {tabs.map((tab, index) => (
               <li className="nav-item" key={tab.id}>
                 <button
-                  className={`nav-link transition-all ${activeTab === tab.id ? 'active' : ''}`}
+                  className={`nav-link transition-all workout-tab-btn ${activeTab === tab.id ? 'active' : ''}`}
                   onClick={() => setActiveTab(tab.id)}
                   type="button"
                   style={{

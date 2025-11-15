@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { useTheme } from '../contexts/ThemeContext';
 
 const Navbar = ({ isAuthenticated, user, onLogin, onLogout }) => {
-  
+  const { theme, toggleTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const dropdownRef = useRef(null);
@@ -90,7 +91,28 @@ const Navbar = ({ isAuthenticated, user, onLogin, onLogout }) => {
           </ul>
 
           {/* User Profile Section */}
-          <div className="d-flex align-items-center">
+          <div className="d-flex align-items-center gap-2">
+            {/* Theme Toggle Button */}
+            <button
+              className="btn btn-outline-secondary rounded-circle theme-toggle-btn"
+              onClick={toggleTheme}
+              title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+              style={{
+                width: '40px',
+                height: '40px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: 0
+              }}
+            >
+              {theme === 'light' ? (
+                <i className="fas fa-moon"></i>
+              ) : (
+                <i className="fas fa-sun"></i>
+              )}
+            </button>
+
             {isAuthenticated ? (
               <div className="user-profile-section p-2 ">
                 

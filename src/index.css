@@ -41,6 +41,32 @@
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 
+/* Dark Theme Variables */
+[data-theme="dark"] {
+  /* Keep brand colors the same */
+  --serenity-blue: #3B82F6;
+  --wellness-green: #10B981;
+  --soft-teal: #14B8A6;
+  --lavender-purple: #8B5CF6;
+  --sunrise-yellow: #FBBF24;
+  --coral-orange: #F97316;
+  
+  /* Dark theme backgrounds and text */
+  --light-bg: #1a1a1a;
+  --pure-white: #2d2d2d;
+  --charcoal-black: #f5f5f5;
+  --light-gray: #1a1a1a;
+  --cool-gray: #a0a0a0;
+  --dark-text: #f5f5f5;
+  --muted-text: #a0a0a0;
+  --border-color: #3a3a3a;
+  --white-text: #f5f5f5;
+  
+  /* Dark theme shadows */
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+}
+
 /* Global Styles */
 * {
   margin: 0;
@@ -53,6 +79,7 @@ body {
   background-color: var(--light-bg);
   color: var(--dark-text);
   line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Navbar - peaceful gradient */
@@ -63,6 +90,12 @@ body {
   border-bottom: 1px solid rgba(59, 130, 246, 0.08);
   position: relative;
   z-index: 1000;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+[data-theme="dark"] .navbar {
+  background: linear-gradient(180deg, rgba(26, 26, 26, 0.95) 0%, rgba(26, 26, 26, 0.9) 100%);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
 }
 
 .navbar-brand span {
@@ -87,6 +120,7 @@ body {
   padding: 0;
   position: relative;
   overflow: hidden;
+  transition: background 0.3s ease;
 }
 
 /* Animated Background */
@@ -100,6 +134,11 @@ body {
   pointer-events: none;
   /* Debug: Make background very visible for testing */
   background: rgba(59, 130, 246, 0.02);
+  transition: background 0.3s ease;
+}
+
+[data-theme="dark"] .animated-background {
+  background: rgba(59, 130, 246, 0.05);
 }
 
 .gradient-overlay {
@@ -117,6 +156,18 @@ body {
     rgba(59, 130, 246, 0.08) 100%
   );
   animation: gradientShift 15s ease-in-out infinite;
+  transition: background 0.3s ease;
+}
+
+[data-theme="dark"] .gradient-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.12) 0%,
+    rgba(139, 92, 246, 0.1) 25%,
+    rgba(16, 185, 129, 0.12) 50%,
+    rgba(20, 184, 166, 0.1) 75%,
+    rgba(59, 130, 246, 0.12) 100%
+  );
 }
 
 .floating-shapes {
@@ -286,6 +337,11 @@ body {
   z-index: 2;
 }
 
+[data-theme="dark"] .card {
+  background: rgba(45, 45, 45, 0.95);
+  border: 1px solid var(--border-color);
+}
+
 .card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
@@ -310,6 +366,11 @@ body {
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 
+[data-theme="dark"] .news-card {
+  background: linear-gradient(180deg, var(--pure-white) 0%, #2a2a2a 100%);
+  border-color: var(--border-color);
+}
+
 .news-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
@@ -324,6 +385,11 @@ body {
 .status-card {
   background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
   border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .status-card {
+  background: linear-gradient(135deg, var(--pure-white) 0%, #2a2a2a 100%);
+  border-color: var(--border-color);
 }
 
 .status-item {
@@ -395,6 +461,12 @@ body {
   justify-content: center;
 }
 
+[data-theme="dark"] .mood-btn {
+  background: var(--pure-white);
+  border-color: var(--border-color);
+  color: var(--muted-text);
+}
+
 .mood-btn:hover {
   border-color: var(--primary-color);
   color: var(--primary-color);
@@ -423,6 +495,11 @@ body {
   transition: all 0.3s ease;
   height: 100%;
   border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .health-tracker {
+  background: var(--pure-white);
+  border-color: var(--border-color);
 }
 
 .health-tracker:hover {
@@ -812,6 +889,18 @@ canvas {
   background: #94a3b8;
 }
 
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #2a2a2a;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #4a4a4a;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: #5a5a5a;
+}
+
 /* Focus States */
 .btn:focus,
 .mood-btn:focus {
@@ -869,6 +958,11 @@ canvas {
   padding: 2rem;
   position: relative;
   overflow: hidden;
+}
+
+[data-theme="dark"] .auth-card {
+  background: var(--pure-white);
+  border: 1px solid var(--border-color);
 }
 
 .auth-card::before {
@@ -949,12 +1043,23 @@ canvas {
   font-size: 0.95rem;
   transition: all 0.3s ease;
   background: #fafafa;
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .auth-form .form-control {
+  background: #2a2a2a;
+  border-color: var(--border-color);
+  color: var(--dark-text);
 }
 
 .auth-form .form-control:focus {
   border-color: var(--primary-color);
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
   background: white;
+}
+
+[data-theme="dark"] .auth-form .form-control:focus {
+  background: #2a2a2a;
 }
 
 .auth-form .form-control.is-invalid {
@@ -1020,6 +1125,1006 @@ canvas {
   padding: 0 1rem;
   position: relative;
   z-index: 2;
+}
+
+[data-theme="dark"] .divider span {
+  background: var(--pure-white);
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  transition: all 0.3s ease;
+  border: 2px solid var(--border-color) !important;
+  color: var(--dark-text) !important;
+}
+
+.theme-toggle-btn:hover {
+  transform: scale(1.1);
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+  background-color: rgba(59, 130, 246, 0.1) !important;
+}
+
+[data-theme="dark"] .theme-toggle-btn {
+  border-color: var(--border-color) !important;
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] .theme-toggle-btn:hover {
+  border-color: var(--sunrise-yellow) !important;
+  color: var(--sunrise-yellow) !important;
+  background-color: rgba(251, 191, 36, 0.1) !important;
+}
+
+/* Bootstrap Components Dark Mode */
+[data-theme="dark"] .form-control {
+  background-color: #2a2a2a;
+  border-color: var(--border-color);
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .form-control:focus {
+  background-color: #2a2a2a;
+  border-color: var(--primary-color);
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .form-select {
+  background-color: #2a2a2a;
+  border-color: var(--border-color);
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .form-select:focus {
+  background-color: #2a2a2a;
+  border-color: var(--primary-color);
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .form-label {
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .text-muted {
+  color: var(--muted-text) !important;
+}
+
+/* Force text-muted to be more visible in dark mode for better readability */
+[data-theme="dark"] .text-muted.d-none.d-md-block {
+  color: var(--muted-text) !important;
+  opacity: 1 !important;
+}
+
+[data-theme="dark"] .btn-outline-primary {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+[data-theme="dark"] .btn-outline-primary:hover {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+[data-theme="dark"] .btn-outline-secondary {
+  border-color: var(--border-color);
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .btn-outline-secondary:hover {
+  background-color: var(--border-color);
+  border-color: var(--border-color);
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .navbar-toggler {
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28245, 245, 245, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+[data-theme="dark"] .modal-content {
+  background-color: var(--pure-white);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .modal-header {
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .modal-footer {
+  border-top-color: var(--border-color);
+}
+
+[data-theme="dark"] .list-group-item {
+  background-color: var(--pure-white);
+  border-color: var(--border-color);
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .table {
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > td {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] textarea.form-control {
+  background-color: #2a2a2a;
+  border-color: var(--border-color);
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] textarea.form-control:focus {
+  background-color: #2a2a2a;
+  border-color: var(--primary-color);
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .form-check-input {
+  background-color: #2a2a2a;
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .form-check-input:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+[data-theme="dark"] .form-check-label {
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .alert {
+  background-color: var(--pure-white);
+  border-color: var(--border-color);
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .alert-danger {
+  background-color: rgba(249, 115, 22, 0.1);
+  border-color: var(--coral-orange);
+  color: var(--coral-orange);
+}
+
+[data-theme="dark"] .alert-success {
+  background-color: rgba(16, 185, 129, 0.1);
+  border-color: var(--wellness-green);
+  color: var(--wellness-green);
+}
+
+[data-theme="dark"] .alert-info {
+  background-color: rgba(59, 130, 246, 0.1);
+  border-color: var(--serenity-blue);
+  color: var(--serenity-blue);
+}
+
+[data-theme="dark"] .invalid-feedback {
+  color: var(--coral-orange);
+}
+
+[data-theme="dark"] .spinner-border {
+  border-color: var(--border-color);
+  border-right-color: var(--primary-color);
+}
+
+/* ============================================
+   COMPREHENSIVE DARK MODE TEXT & ICON FIXES
+   ============================================ */
+
+/* All headings in dark mode */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+  color: var(--dark-text) !important;
+}
+
+/* All paragraphs and body text */
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] div:not(.card-header):not(.dropdown-header):not(.hero-section) {
+  color: var(--dark-text);
+}
+
+/* Card body text */
+[data-theme="dark"] .card-body,
+[data-theme="dark"] .card-body * {
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .card-body h1,
+[data-theme="dark"] .card-body h2,
+[data-theme="dark"] .card-body h3,
+[data-theme="dark"] .card-body h4,
+[data-theme="dark"] .card-body h5,
+[data-theme="dark"] .card-body h6 {
+  color: var(--dark-text) !important;
+}
+
+/* Navbar links in dark mode */
+[data-theme="dark"] .navbar-nav .nav-link {
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] .navbar-nav .nav-link:hover {
+  color: var(--wellness-green) !important;
+}
+
+[data-theme="dark"] .navbar-brand,
+[data-theme="dark"] .navbar-brand * {
+  color: var(--dark-text);
+}
+
+/* Status values and labels */
+[data-theme="dark"] .status-value {
+  color: var(--primary-color) !important;
+}
+
+[data-theme="dark"] .status-item h6 {
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] .tracker-header h6 {
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] .tracker-controls span {
+  color: var(--dark-text) !important;
+}
+
+/* News card text */
+[data-theme="dark"] .news-card h6 {
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] .news-card p,
+[data-theme="dark"] .news-card span {
+  color: var(--muted-text) !important;
+}
+
+/* All icons in dark mode - ensure visibility */
+[data-theme="dark"] i.fas,
+[data-theme="dark"] i.far,
+[data-theme="dark"] i.fab,
+[data-theme="dark"] i.fal,
+[data-theme="dark"] i.fad {
+  color: inherit;
+}
+
+/* Icons in cards */
+[data-theme="dark"] .card i,
+[data-theme="dark"] .card-body i {
+  color: var(--primary-color);
+}
+
+/* Icons in navbar */
+[data-theme="dark"] .navbar i {
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .navbar-brand i {
+  color: var(--primary-color);
+}
+
+/* Icons in health trackers */
+[data-theme="dark"] .health-tracker i,
+[data-theme="dark"] .tracker-header i {
+  color: inherit !important;
+}
+
+/* Icons in status items */
+[data-theme="dark"] .status-icon i {
+  color: white !important; /* Keep white for contrast on colored backgrounds */
+}
+
+/* Links in dark mode */
+[data-theme="dark"] a {
+  color: var(--primary-color);
+}
+
+[data-theme="dark"] a:hover {
+  color: var(--wellness-green);
+}
+
+[data-theme="dark"] .btn-link {
+  color: var(--primary-color) !important;
+}
+
+[data-theme="dark"] .btn-link:hover {
+  color: var(--wellness-green) !important;
+}
+
+/* Small text and labels */
+[data-theme="dark"] small {
+  color: var(--muted-text) !important;
+}
+
+[data-theme="dark"] .small {
+  color: var(--muted-text) !important;
+}
+
+[data-theme="dark"] label {
+  color: var(--dark-text) !important;
+}
+
+/* Bootstrap text utilities in dark mode */
+[data-theme="dark"] .text-primary {
+  color: var(--primary-color) !important;
+}
+
+[data-theme="dark"] .text-secondary {
+  color: var(--muted-text) !important;
+}
+
+[data-theme="dark"] .text-success {
+  color: var(--wellness-green) !important;
+}
+
+[data-theme="dark"] .text-danger {
+  color: var(--coral-orange) !important;
+}
+
+[data-theme="dark"] .text-warning {
+  color: var(--sunrise-yellow) !important;
+}
+
+[data-theme="dark"] .text-info {
+  color: var(--soft-teal) !important;
+}
+
+[data-theme="dark"] .text-dark {
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] .text-light {
+  color: var(--muted-text) !important;
+}
+
+[data-theme="dark"] .text-white {
+  color: var(--white-text) !important;
+}
+
+/* Hero section text - keep white for contrast */
+[data-theme="dark"] .hero-section,
+[data-theme="dark"] .hero-section * {
+  color: white !important;
+}
+
+/* Card header text - keep white for contrast */
+[data-theme="dark"] .card-header,
+[data-theme="dark"] .card-header *,
+[data-theme="dark"] .card-title {
+  color: var(--white-text) !important;
+}
+
+/* Dropdown header text - keep white for contrast */
+[data-theme="dark"] .dropdown-header,
+[data-theme="dark"] .dropdown-header * {
+  color: white !important;
+}
+
+/* Dropdown items text */
+[data-theme="dark"] .dropdown-item {
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+  color: var(--primary-color) !important;
+}
+
+[data-theme="dark"] .dropdown-item i {
+  color: inherit;
+}
+
+/* Mood labels */
+[data-theme="dark"] .mood-labels {
+  color: var(--muted-text) !important;
+}
+
+/* Progress bar text */
+[data-theme="dark"] .progress {
+  background-color: #2a2a2a;
+}
+
+/* List items */
+[data-theme="dark"] .list-group-item {
+  color: var(--dark-text) !important;
+  background-color: var(--pure-white);
+}
+
+[data-theme="dark"] .list-group-item.active {
+  background-color: var(--primary-color);
+  color: white !important;
+}
+
+/* Badges */
+[data-theme="dark"] .badge {
+  color: white;
+}
+
+/* Breadcrumbs */
+[data-theme="dark"] .breadcrumb-item a {
+  color: var(--primary-color);
+}
+
+[data-theme="dark"] .breadcrumb-item.active {
+  color: var(--muted-text);
+}
+
+/* Pagination */
+[data-theme="dark"] .page-link {
+  background-color: var(--pure-white);
+  border-color: var(--border-color);
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .page-link:hover {
+  background-color: var(--border-color);
+  border-color: var(--border-color);
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .page-item.active .page-link {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+/* Tooltips */
+[data-theme="dark"] .tooltip .tooltip-inner {
+  background-color: var(--pure-white);
+  color: var(--dark-text);
+  border: 1px solid var(--border-color);
+}
+
+/* Popovers */
+[data-theme="dark"] .popover {
+  background-color: var(--pure-white);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .popover-header {
+  background-color: var(--border-color);
+  border-bottom-color: var(--border-color);
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .popover-body {
+  color: var(--dark-text);
+}
+
+/* Code blocks */
+[data-theme="dark"] code {
+  background-color: #2a2a2a;
+  color: var(--wellness-green);
+}
+
+[data-theme="dark"] pre {
+  background-color: #2a2a2a;
+  color: var(--dark-text);
+  border-color: var(--border-color);
+}
+
+/* Blockquotes */
+[data-theme="dark"] blockquote {
+  border-left-color: var(--primary-color);
+  color: var(--muted-text);
+}
+
+/* Input groups */
+[data-theme="dark"] .input-group-text {
+  background-color: #2a2a2a;
+  border-color: var(--border-color);
+  color: var(--dark-text);
+}
+
+/* Button text in dark mode */
+[data-theme="dark"] .btn {
+  color: inherit;
+}
+
+[data-theme="dark"] .btn-primary {
+  color: white;
+}
+
+[data-theme="dark"] .btn-secondary {
+  color: white;
+}
+
+[data-theme="dark"] .btn-success {
+  color: white;
+}
+
+[data-theme="dark"] .btn-danger {
+  color: white;
+}
+
+[data-theme="dark"] .btn-warning {
+  color: var(--charcoal-black);
+}
+
+[data-theme="dark"] .btn-info {
+  color: white;
+}
+
+[data-theme="dark"] .btn-light {
+  background-color: var(--pure-white);
+  color: var(--dark-text);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .btn-dark {
+  background-color: var(--dark-text);
+  color: var(--light-bg);
+}
+
+/* Ensure all text in containers is visible */
+[data-theme="dark"] .container,
+[data-theme="dark"] .container-fluid {
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .container *:not(.card-header):not(.dropdown-header):not(.hero-section):not(.card-title) {
+  color: inherit;
+}
+
+/* Fix for any remaining white text on dark backgrounds */
+[data-theme="dark"] .text-white-50 {
+  color: rgba(245, 245, 245, 0.5) !important;
+}
+
+[data-theme="dark"] .text-black-50 {
+  color: rgba(245, 245, 245, 0.5) !important;
+}
+
+/* Workout Management specific fixes */
+[data-theme="dark"] .workout-tab,
+[data-theme="dark"] .workout-section {
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .workout-tab.active {
+  background-color: var(--pure-white);
+  color: var(--dark-text);
+}
+
+/* Task Management specific fixes */
+[data-theme="dark"] .task-item,
+[data-theme="dark"] .task-title,
+[data-theme="dark"] .task-description {
+  color: var(--dark-text);
+}
+
+/* AI Assistant specific fixes */
+[data-theme="dark"] .message,
+[data-theme="dark"] .chat-message {
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .message.user {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+[data-theme="dark"] .message.assistant {
+  background-color: var(--pure-white);
+  color: var(--dark-text);
+}
+
+/* Dashboard specific fixes */
+[data-theme="dark"] .dashboard-card,
+[data-theme="dark"] .stat-card {
+  color: var(--dark-text);
+}
+
+/* News component fixes */
+[data-theme="dark"] .news-item,
+[data-theme="dark"] .news-title {
+  color: var(--dark-text);
+}
+
+/* Ensure all SVG icons are visible */
+[data-theme="dark"] svg {
+  fill: currentColor;
+}
+
+[data-theme="dark"] svg path {
+  fill: currentColor;
+}
+
+/* Fix for any remaining text that might be invisible */
+[data-theme="dark"] * {
+  /* Override any white text on dark backgrounds except specific cases */
+}
+
+[data-theme="dark"] .lead {
+  color: var(--muted-text) !important;
+}
+
+[data-theme="dark"] .display-1,
+[data-theme="dark"] .display-2,
+[data-theme="dark"] .display-3,
+[data-theme="dark"] .display-4,
+[data-theme="dark"] .display-5,
+[data-theme="dark"] .display-6 {
+  color: var(--dark-text) !important;
+}
+
+/* Fix for Bootstrap's text utilities that might conflict */
+[data-theme="dark"] .fw-bold,
+[data-theme="dark"] .fw-normal,
+[data-theme="dark"] .fw-light {
+  color: inherit;
+}
+
+/* Ensure icons in buttons are visible */
+[data-theme="dark"] .btn i,
+[data-theme="dark"] .btn svg {
+  color: inherit;
+}
+
+/* Fix for any table text */
+[data-theme="dark"] .table td,
+[data-theme="dark"] .table th {
+  color: var(--dark-text);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .table thead th {
+  color: var(--dark-text);
+  border-bottom-color: var(--border-color);
+}
+
+/* Fix for modal text */
+[data-theme="dark"] .modal-title {
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] .modal-body {
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] .modal-body * {
+  color: inherit;
+}
+
+/* Fix for any remaining placeholder text */
+[data-theme="dark"] ::placeholder {
+  color: var(--muted-text) !important;
+  opacity: 0.7;
+}
+
+[data-theme="dark"] ::-webkit-input-placeholder {
+  color: var(--muted-text) !important;
+  opacity: 0.7;
+}
+
+[data-theme="dark"] ::-moz-placeholder {
+  color: var(--muted-text) !important;
+  opacity: 0.7;
+}
+
+[data-theme="dark"] :-ms-input-placeholder {
+  color: var(--muted-text) !important;
+  opacity: 0.7;
+}
+
+/* Fix for bg-light class in dark mode */
+[data-theme="dark"] .bg-light {
+  background-color: var(--pure-white) !important;
+  color: var(--dark-text) !important;
+}
+
+/* Fix for bg-primary and other background utilities */
+[data-theme="dark"] .bg-white {
+  background-color: var(--pure-white) !important;
+}
+
+[data-theme="dark"] .bg-dark {
+  background-color: var(--light-bg) !important;
+}
+
+/* Fix for border utilities */
+[data-theme="dark"] .border {
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .border-primary {
+  border-color: var(--primary-color) !important;
+}
+
+/* Fix for AI Assistant chat bubbles */
+[data-theme="dark"] .bg-primary.text-white {
+  background-color: var(--primary-color) !important;
+  color: white !important;
+}
+
+/* Ensure all card text elements are visible */
+[data-theme="dark"] .card-text {
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] .card-subtitle {
+  color: var(--muted-text) !important;
+}
+
+/* Fix for any badge text */
+[data-theme="dark"] .badge.bg-info.text-dark {
+  background-color: var(--soft-teal) !important;
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] .badge.bg-secondary {
+  background-color: var(--border-color) !important;
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] .badge.bg-success {
+  background-color: var(--wellness-green) !important;
+  color: white !important;
+}
+
+[data-theme="dark"] .badge.bg-danger {
+  background-color: var(--coral-orange) !important;
+  color: white !important;
+}
+
+[data-theme="dark"] .badge.bg-warning {
+  background-color: var(--sunrise-yellow) !important;
+  color: var(--charcoal-black) !important;
+}
+
+/* Fix for empty state messages */
+[data-theme="dark"] .text-center .text-muted {
+  color: var(--muted-text) !important;
+}
+
+/* Fix for any remaining icon visibility issues */
+[data-theme="dark"] .fa-heart,
+[data-theme="dark"] .fa-dumbbell,
+[data-theme="dark"] .fa-user,
+[data-theme="dark"] .fa-sign-in-alt,
+[data-theme="dark"] .fa-sign-out-alt,
+[data-theme="dark"] .fa-cog,
+[data-theme="dark"] .fa-question-circle {
+  color: inherit;
+}
+
+/* Ensure icons in text-primary class are visible */
+[data-theme="dark"] .text-primary i,
+[data-theme="dark"] i.text-primary {
+  color: var(--primary-color) !important;
+}
+
+/* Dashboard specific heading fixes - HIGH SPECIFICITY */
+[data-theme="dark"] .container h2,
+[data-theme="dark"] .container-fluid h2,
+[data-theme="dark"] .container.py-4 h2,
+[data-theme="dark"] .container.position-relative h2 {
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] .container h2.mb-0,
+[data-theme="dark"] .container.py-4 h2.mb-0,
+[data-theme="dark"] .container.position-relative h2.mb-0 {
+  color: var(--dark-text) !important;
+}
+
+/* Force Dashboard heading to be visible - override any inherited colors */
+[data-theme="dark"] .container.py-4.position-relative h2.mb-0 {
+  color: var(--dark-text) !important;
+  opacity: 1 !important;
+}
+
+/* Fix for back button icon and text */
+[data-theme="dark"] .btn-outline-secondary {
+  color: var(--dark-text) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .btn-outline-secondary i,
+[data-theme="dark"] .btn-outline-secondary .fas,
+[data-theme="dark"] .btn-outline-secondary .fa-arrow-left {
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] .btn-outline-secondary:hover {
+  color: var(--dark-text) !important;
+  background-color: var(--border-color) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .btn-outline-secondary:hover i {
+  color: var(--dark-text) !important;
+}
+
+/* Workout Management tab buttons (nav-link) */
+[data-theme="dark"] .nav-link {
+  color: var(--dark-text) !important;
+  background-color: transparent !important;
+}
+
+[data-theme="dark"] .nav-link:hover {
+  color: var(--primary-color) !important;
+  background-color: rgba(59, 130, 246, 0.1) !important;
+}
+
+[data-theme="dark"] .nav-link.active {
+  color: var(--dark-text) !important;
+  background-color: var(--pure-white) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .nav-link.active:hover {
+  color: var(--dark-text) !important;
+}
+
+/* Nav tabs specific styling */
+[data-theme="dark"] .nav-tabs {
+  border-bottom-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .nav-tabs .nav-link {
+  color: var(--dark-text) !important;
+  border-color: transparent !important;
+}
+
+[data-theme="dark"] .nav-tabs .nav-link:hover {
+  color: var(--primary-color) !important;
+  border-color: var(--border-color) !important;
+  background-color: rgba(59, 130, 246, 0.05) !important;
+}
+
+[data-theme="dark"] .nav-tabs .nav-link.active {
+  color: var(--dark-text) !important;
+  background-color: var(--pure-white) !important;
+  border-color: var(--border-color) var(--border-color) var(--pure-white) !important;
+}
+
+/* Workout Management heading */
+[data-theme="dark"] h2.text-primary {
+  color: var(--primary-color) !important;
+}
+
+/* All h2 headings in containers */
+[data-theme="dark"] h2 {
+  color: var(--dark-text) !important;
+}
+
+/* Ensure text in nav-link buttons is visible */
+[data-theme="dark"] .nav-link span,
+[data-theme="dark"] .nav-link button {
+  color: inherit !important;
+}
+
+/* Fix for any text inside buttons with nav-link class */
+[data-theme="dark"] button.nav-link {
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] button.nav-link.active {
+  color: var(--dark-text) !important;
+  background-color: var(--pure-white) !important;
+}
+
+[data-theme="dark"] button.nav-link:hover:not(.active) {
+  color: var(--primary-color) !important;
+}
+
+/* Workout Management tab buttons - specific class targeting */
+[data-theme="dark"] .workout-tab-btn,
+[data-theme="dark"] button.workout-tab-btn,
+[data-theme="dark"] .nav-link.workout-tab-btn {
+  color: var(--dark-text) !important;
+  background-color: transparent !important;
+}
+
+[data-theme="dark"] .workout-tab-btn.active,
+[data-theme="dark"] button.workout-tab-btn.active {
+  color: var(--dark-text) !important;
+  background-color: var(--pure-white) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .workout-tab-btn:hover:not(.active) {
+  color: var(--primary-color) !important;
+}
+
+[data-theme="dark"] .workout-tab-btn span {
+  color: inherit !important;
+}
+
+/* Dashboard card titles - ensure they're visible */
+[data-theme="dark"] .card-body .card-title {
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] .card-body h5.card-title {
+  color: var(--dark-text) !important;
+}
+
+/* Fix for any h5 headings */
+[data-theme="dark"] h5 {
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] h5.card-title:not(.card-header .card-title) {
+  color: var(--dark-text) !important;
+}
+
+/* Ensure all headings in card bodies are visible */
+[data-theme="dark"] .card-body h1,
+[data-theme="dark"] .card-body h2,
+[data-theme="dark"] .card-body h3,
+[data-theme="dark"] .card-body h4,
+[data-theme="dark"] .card-body h5,
+[data-theme="dark"] .card-body h6 {
+  color: var(--dark-text) !important;
+}
+
+/* Force card titles with inline styles to be visible */
+[data-theme="dark"] .card-body h5.card-title[style],
+[data-theme="dark"] .card-body .card-title[style] {
+  color: var(--dark-text) !important;
+}
+
+/* Override any potential color inheritance issues */
+[data-theme="dark"] .container *:not(.card-header):not(.dropdown-header):not(.hero-section):not(.card-title) h2 {
+  color: var(--dark-text) !important;
+}
+
+/* Ensure all text in the container is visible */
+[data-theme="dark"] .container.py-4.position-relative * {
+  color: inherit;
+}
+
+[data-theme="dark"] .container.py-4.position-relative h2 {
+  color: var(--dark-text) !important;
+}
+
+/* ULTRA SPECIFIC - Force Dashboard text visibility */
+[data-theme="dark"] div.container.py-4.position-relative > div.d-flex.align-items-center.justify-content-between.mb-4 > div.d-flex.align-items-center > h2.mb-0 {
+  color: #f5f5f5 !important;
+  opacity: 1 !important;
+  font-weight: 600 !important;
+}
+
+/* Force all h2 in Dashboard container */
+[data-theme="dark"] .container.py-4.position-relative[style*="zIndex"] h2,
+[data-theme="dark"] .container.py-4.position-relative[style*="z-index"] h2 {
+  color: #f5f5f5 !important;
+}
+
+/* Make sure text-muted is visible but not too bright */
+[data-theme="dark"] .container.py-4.position-relative .text-muted {
+  color: #b0b0b0 !important;
+  opacity: 1 !important;
+}
+
+/* Ensure button icons are bright enough */
+[data-theme="dark"] .container.py-4.position-relative .btn-outline-secondary i.fa-arrow-left {
+  color: #f5f5f5 !important;
+}
+
+/* Override any potential Bootstrap default colors */
+[data-theme="dark"] .container h2:not(.text-white):not(.text-primary):not(.text-success):not(.text-danger):not(.text-warning):not(.text-info) {
+  color: var(--dark-text) !important;
+}
+
+/* Dashboard title class - highest specificity */
+[data-theme="dark"] .dashboard-title,
+[data-theme="dark"] h2.dashboard-title,
+[data-theme="dark"] .container .dashboard-title,
+[data-theme="dark"] .container.py-4.position-relative .dashboard-title {
+  color: var(--dark-text) !important;
+  opacity: 1 !important;
+  font-weight: 600 !important;
 }
 
 .social-buttons {
@@ -1090,6 +2195,11 @@ canvas {
   border: 1px solid rgba(59, 130, 246, 0.1);
   animation: slideInFromTop 0.3s ease-out;
   overflow: hidden;
+}
+
+[data-theme="dark"] .user-dropdown-menu {
+  background: rgba(45, 45, 45, 0.95);
+  border-color: var(--border-color);
 }
 
 .dropdown-header {

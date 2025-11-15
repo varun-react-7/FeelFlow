@@ -224,7 +224,7 @@ const Dashboard = ({ healthData, weeklyHealthData, moodData }) => {
           >
             <i className="fas fa-arrow-left"></i>
           </button>
-          <h2 className="mb-0" style={{ fontSize: windowSize.width < 768 ? '1.5rem' : '2rem' }}>
+          <h2 className="mb-0 dashboard-title " style={{ fontSize: windowSize.width < 768 ? '1.5rem' : '2rem' }}>
             Dashboard
           </h2>
         </div>
